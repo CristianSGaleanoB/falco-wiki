@@ -29,7 +29,10 @@ Short paragraph describing what the system is, what it does, and the goal of the
 
 | Name | Role |
 |------|------|
-| | |
+| Zaid Pantoja | Developer |
+| Victor Realpe | Developer |
+| Facundo Villoldo | Developer |
+| Cristian Galeano | Developer |
 
 ## Repository
 
