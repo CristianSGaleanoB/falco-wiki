@@ -75,7 +75,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | Organización del Proyecto y Flujo de Trabajo | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Organization-and-Workflow] |
 | Integración Continua y Entrega | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Continuous-Integration-and-Delivery] |
 | Seguridad | \[Enlace Wiki\] |
-| Decisiones Técnicas | \[Enlace Wiki\] |
+| Decisiones Técnicas | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Technical-Decisions] |
 
 ## 6. Resultados y conclusiones
 
