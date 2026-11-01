@@ -8,11 +8,11 @@ title: Home
 ## Documentation
 
 ### 1. [Project Overview](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Overview)
-### 2. [Scope](scope)
-### 3. [Base Project Reuse](base-project-reuse)
-### 4. [System Architecture](system-architecture)
-### 5. [Cloud Model and Shared Responsibility](cloud-model-and-shared-responsibility)
-### 6. [Project Organization and Workflow](project-organization-and-workflow)
+### 2. [Scope](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Scope)
+### 3. [Base Project Reuse](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Base-Project-Reuse)
+### 4. [System Architecture](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/System-Architecture)
+### 5. [Cloud Model and Shared Responsibility](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Cloud-Model-and-Shared-Responsibility)
+### 6. [Project Organization and Workflow](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Organization-and-Workflow)
 ### 7. [Continuous Integration and Delivery](continuous-integration-and-delivery)
 ### 8. [Infrastructure as Code (IaC)](infrastructure-as-code)
 ### 9. [Containerization and Orchestration](containerization-and-orchestration)
