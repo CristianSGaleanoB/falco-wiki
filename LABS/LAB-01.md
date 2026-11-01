@@ -26,8 +26,8 @@ Establecer las bases organizativas, técnicas y de seguridad del Capstone Projec
 | Responsable | Actividades asignadas |
 |-------------|-----------------------|
 | **Cristian Galeano** | Configuración Kanban, migración de repositorios e Integración Continua (CI). |
-| **Victor Realpe, Zaid Pantoja**  | Documentación general del proyecto, alcance, reutilización del proyecto base y arquitectura del sistema. |
-| **Victor Realpe, Zaid Pantoja**  | Modelos Cloud, responsabilidad compartida, organización del proyecto, CI/CD y decisiones técnicas. |
+| **Victor Realpe, Zaid Pantoja** | Documentación general del proyecto, alcance, reutilización del proyecto base y arquitectura del sistema. |
+| **Victor Realpe, Zaid Pantoja** | Modelos Cloud, responsabilidad compartida, organización del proyecto, CI/CD y decisiones técnicas. |
 | **Facundo Villoldo** | Diseño inicial de seguridad (Hardening, Zero Trust y Microsegmentación) y elaboración del PDF final. |
 
 ### Tablero Kanban
@@ -57,7 +57,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 |-------|-----------|-------------|-----------|
 | US-01 | Configuración Kanban | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/1 |
 | US-02 | Migración del proyecto Qatu | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/2 |
-| US-03 | Integración Continua | Cristian Galeano | \[Issue\] |
+| US-03 | Integración Continua | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/3 |
 | US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | \[Issue\] |
 | US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | \[Issue\] |
 | US-06 | Diseño inicial de seguridad | Facundo Villoldo | \[Issue\] |
