@@ -18,7 +18,7 @@ title: Home
 ### 9. [Containerization and Orchestration](containerization-and-orchestration)
 ### 10. [Observability](observability)
 ### 11. [Security](security)
-### 12. [Technical Decisions](technical-decisions)
+### 12. [Technical Decisions](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Technical-Decisions)
 ### 13. [References and Resources](references-and-resources)
 
 ## Team
