@@ -5,10 +5,6 @@ title: Home
 
 > One-line description of the project.
 
-## About
-
-Short paragraph describing what the system is, what it does, and the goal of the Capstone within the course.
-
 ## Documentation
 
 ### 1. [Project Overview](project-overview)
