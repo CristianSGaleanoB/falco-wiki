@@ -10,6 +10,7 @@ title: 'Lab 01: Diseño Inicial de Infraestructura y Seguridad'
 * Victor Realpe
 * Facundo Villoldo
 * Cristian Galeano
+* Juan Castellanos
 
 ## 1. Descripción del laboratorio
 
@@ -26,8 +27,8 @@ Establecer las bases organizativas, técnicas y de seguridad del Capstone Projec
 | Responsable | Actividades asignadas |
 |-------------|-----------------------|
 | **Cristian Galeano** | Configuración Kanban, migración de repositorios e Integración Continua (CI). |
-| **Victor Realpe y Zaid Pantoja** | Documentación general del proyecto, alcance, reutilización del proyecto base y arquitectura del sistema. |
-| **Victor Realpe y Zaid Pantoja** | Modelos Cloud, responsabilidad compartida, organización del proyecto, CI/CD y decisiones técnicas. |
+| **Victor Realpe, Zaid Pantoja y Juan Castellanos** | Documentación general del proyecto, alcance, reutilización del proyecto base y arquitectura del sistema. |
+| **Victor Realpe, Zaid Pantoja y Juan Castellanos** | Modelos Cloud, responsabilidad compartida, organización del proyecto, CI/CD y decisiones técnicas. |
 | **Facundo Villoldo** | Diseño inicial de seguridad (Hardening, Zero Trust y Microsegmentación) y elaboración del PDF final. |
 
 ### Tablero Kanban
