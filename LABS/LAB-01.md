@@ -58,7 +58,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | US-01 | Configuración Kanban | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/1 |
 | US-02 | Migración del proyecto Qatu | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/2 |
 | US-03 | Integración Continua | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/3 |
-| US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards?show=eyJpaWQiOiI0IiwiZnVsbF9wYXRoIjoiamFsYS11bml2ZXJzaXR5MS9jb2hvcnQtMy9FUy5DU1NBLTM2Ni5HQS5UMi4yNi5NMy9TQi9mYWxjby9pbmZyYXN0cnVjdHVyZSIsImlkIjoyMDg3NjAwMzR9#/] |
+| US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/4 |
 | US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards?show=eyJpaWQiOiI1IiwiZnVsbF9wYXRoIjoiamFsYS11bml2ZXJzaXR5MS9jb2hvcnQtMy9FUy5DU1NBLTM2Ni5HQS5UMi4yNi5NMy9TQi9mYWxjby9pbmZyYXN0cnVjdHVyZSIsImlkIjoyMDg3NjAwOTl9#/ |
 | US-06 | Diseño inicial de seguridad | Facundo Villoldo | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/6 |
 | US-07 | Entrega final PDF | Facundo Villoldo | \[Issue\] |
