@@ -5,8 +5,9 @@ title: LAB 01
 
 **Proyecto:** Qatu Marketplace\
 **Curso:** Administración de Sistemas\
-**Semana:** 1\
-**Equipo:** 
+**Semana:** 1
+
+**Equipo:**
 
 * Zaid Pantoja
 * Victor Realpe
@@ -21,148 +22,70 @@ Establecer las bases organizativas, técnicas y de seguridad del Capstone Projec
 
 ### Resumen ejecutivo
 
-\[Describir brevemente lo realizado durante el laboratorio y los principales resultados obtenidos.\]
+\[Completar al finalizar el laboratorio con las actividades realizadas y los principales resultados obtenidos.\]
 
 ## 2. Organización del equipo
 
 | Responsable | Actividades asignadas |
 |-------------|-----------------------|
-| Integrante 1 | Kanban, migración de repositorios y CI |
-| Integrante 2 | Documentación del proyecto y arquitectura |
-| Integrante 3 | Modelos Cloud, organización y decisiones técnicas |
-| Integrante 4 | Diseño de seguridad y consolidación del PDF |
+| **Cristian Galeano** | Configuración Kanban, migración de repositorios e Integración Continua (CI). |
+| **Victor Realpe y Zaid Pantoja** | Documentación general del proyecto, alcance, reutilización del proyecto base y arquitectura del sistema. |
+| **Victor Realpe y Zaid Pantoja** | Modelos Cloud, responsabilidad compartida, organización del proyecto, CI/CD y decisiones técnicas. |
+| **Facundo Villoldo** | Diseño inicial de seguridad (Hardening, Zero Trust y Microsegmentación) y elaboración del PDF final. |
 
 ### Tablero Kanban
 
-**Enlace:** \[Insertar URL del tablero\]
+**Enlace:** https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards#/
 
-Columnas:
+El proyecto utiliza GitLab Issue Board para organizar y supervisar las actividades mediante cuatro columnas:
 
 * Todo
 * In Progress
 * Review
 * Done
 
-**Evidencias:**
-
-* Captura del tablero configurado.
-* Evidencia de las issues creadas.
-* Evidencia del movimiento de issues entre columnas.
-
-**Documentación técnica:** \[Organización del Proyecto y Flujo de Trabajo\]
-
 ## 3. Repositorios del proyecto
 
-| Componente | Repositorio | Origen |
-|------------|-------------|--------|
-| Frontend | \[Enlace\] | qatu-frontend |
-| Backend | \[Enlace\] | qatu-backend |
-| Infrastructure | \[Enlace\] | qatu-service |
+| Componente | Repositorio | Proyecto original |
+|------------|-------------|-------------------|
+| Frontend | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend | qatu-frontend |
+| Backend | [https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure) | qatu-backend |
+| Infraestructura | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend | qatu-service |
 
-### Evidencias de migración
+## 4. Actividades y evidencias
 
-* Código migrado a los tres repositorios.
-* README.md en cada repositorio.
-* Ramas feature y Merge Requests.
-* Primer push e integración en main.
-* Repositorios accesibles para el equipo.
+Las actividades, sus criterios de aceptación y las evidencias de ejecución se gestionan directamente en sus respectivas Issues de GitLab.
 
-**Documentación técnica:** \[Reutilización del Proyecto Base\]
+| Issue | Actividad | Responsable | Evidencia |
+|-------|-----------|-------------|-----------|
+| US-01 | Configuración Kanban | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/1 |
+| US-02 | Migración del proyecto Qatu | Cristian Galeano | \[Issue\] |
+| US-03 | Integración Continua | Cristian Galeano | \[Issue\] |
+| US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | \[Issue\] |
+| US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | \[Issue\] |
+| US-06 | Diseño inicial de seguridad | Facundo Villoldo | \[Issue\] |
+| US-07 | Entrega final PDF | Facundo Villoldo | \[Issue\] |
 
-## 4. Integración Continua
+## 5. Documentación técnica
 
-| Repositorio | Pipeline | Evidencia |
-|-------------|----------|-----------|
-| Frontend | \[Enlace\] | \[Resultado\] |
-| Backend | \[Enlace\] | \[Resultado\] |
-| Infrastructure | \[Enlace\] | \[Resultado\] |
-
-### Validaciones
-
-* Check/Lint.
-* Build/Plan.
-* Test.
-* Deploy sin despliegue real.
-* Pipelines funcionales.
-* Cambios integrados en main.
-
-**Documentación técnica:** \[Integración Continua y Entrega\]
-
-## 5. Documentación técnica del Capstone
-
-Las siguientes páginas contienen el diseño y análisis técnico desarrollado durante el laboratorio.
-
-| Página | Referencia |
-|--------|------------|
-| Descripción General | \[Enlace Wiki\] |
+| Sección | Referencia |
+|---------|------------|
+| Descripción General del Proyecto | \[Enlace Wiki\] |
 | Alcance | \[Enlace Wiki\] |
 | Reutilización del Proyecto Base | \[Enlace Wiki\] |
 | Arquitectura del Sistema | \[Enlace Wiki\] |
 | Modelo Cloud y Responsabilidad Compartida | \[Enlace Wiki\] |
-| Organización y Flujo de Trabajo | \[Enlace Wiki\] |
+| Organización del Proyecto y Flujo de Trabajo | \[Enlace Wiki\] |
 | Integración Continua y Entrega | \[Enlace Wiki\] |
 | Seguridad | \[Enlace Wiki\] |
 | Decisiones Técnicas | \[Enlace Wiki\] |
 
-## 6. Diseño inicial de seguridad
+## 6. Resultados y conclusiones
 
-### Hardening
+\[Completar al finalizar el laboratorio con los principales resultados, dificultades encontradas y próximos pasos.\]
 
-* Mínimo tres medidas documentadas y justificadas.
+## 7. Entrega final
 
-### Zero Trust
-
-* Modelo de confianza cero aplicado conceptualmente a Qatu.
-
-### Microsegmentación
-
-* Esquema lógico de comunicación entre componentes.
-* Restricciones de tráfico definidas.
-
-**Documentación técnica:** \[Diseño Inicial de Seguridad\]
-
-## 7. Evidencias de las Issues
-
-Cada issue debe contener sus actividades, resultados, enlaces y evidencias verificables.
-
-| Issue | Actividad | Evidencia |
-|-------|-----------|-----------|
-| US-01 | Kanban | \[Enlace issue\] |
-| US-02 | Migración de Qatu | \[Enlace issue\] |
-| US-03 | Integración Continua | \[Enlace issue\] |
-| US-04 | Proyecto y Arquitectura | \[Enlace issue\] |
-| US-05 | Cloud y Organización | \[Enlace issue\] |
-| US-06 | Diseño de Seguridad | \[Enlace issue\] |
-| US-07 | Entrega PDF | \[Enlace issue\] |
-
-### Criterios para las evidencias
-
-Cada integrante debe registrar en su issue:
-
-* Actividades realizadas.
-* Evidencias mediante capturas, enlaces o resultados.
-* Merge Requests y pipelines, cuando correspondan.
-* Enlaces a la documentación técnica.
-* Decisiones relevantes y problemas encontrados.
-
-## 8. Resultados y conclusiones
-
-### Resultados obtenidos
-
-\[Describir qué se logró durante el Laboratorio 1.\]
-
-### Dificultades encontradas
-
-\[Registrar problemas técnicos y cómo se resolvieron.\]
-
-### Trabajo pendiente
-
-\[Identificar tareas que continuarán en las siguientes semanas.\]
-
-## 9. Entrega
-
-**Documento final:** \[Enlace o referencia al PDF\]
-
-**Entregado en:** Canvas
-
-**Observaciones:** \[Agregar información relevante sobre la entrega.\]
+**Documento PDF:** \[Referencia al archivo\]\
+**Plataforma de entrega:** Canvas\
+**Laboratorio:** Actividad #1, Semana 1
