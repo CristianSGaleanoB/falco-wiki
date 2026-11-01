@@ -1,9 +1,6 @@
 ---
 title: 'Lab 01: Diseño Inicial de Infraestructura y Seguridad'
 ---
-# 
-
-**Proyecto:** Qatu Marketplace\
 **Curso:** Administración de Sistemas\
 **Semana:** 1
 
