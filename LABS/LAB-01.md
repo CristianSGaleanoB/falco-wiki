@@ -67,7 +67,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 
 | Sección | Referencia |
 |---------|------------|
-| Descripción General del Proyecto | \[Enlace Wiki\] |
+| Descripción General del Proyecto | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Overview] |
 | Alcance | \[Enlace Wiki\] |
 | Reutilización del Proyecto Base | \[Enlace Wiki\] |
 | Arquitectura del Sistema | \[Enlace Wiki\] |
