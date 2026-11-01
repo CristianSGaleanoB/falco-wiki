@@ -36,5 +36,10 @@ Short paragraph describing what the system is, what it does, and the goal of the
 
 ## Repository
 
-- Source code: `<repository-url>`
+| Componente | Repositorio | Proyecto original |
+|------------|-------------|-------------------|
+| Frontend | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend | qatu-frontend |
+| Backend | [https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure) | qatu-backend |
+| Infraestructura | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend | qatu-service |
+
 - Issue board: [`https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards#/`](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards#/)
