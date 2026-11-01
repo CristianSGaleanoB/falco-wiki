@@ -3,7 +3,7 @@ title: Home
 ---
 # Qatu
 
-> One-line description of the project.
+> **Qatu** is a digital e-commerce marketplace platform engineered to facilitate commercial interactions between buyers and sellers, featuring integrated store administration, product catalog management, review systems, and real-time instant messaging.
 
 ## Documentation
 
