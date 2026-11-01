@@ -69,7 +69,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 |---------|------------|
 | Descripción General del Proyecto | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Overview] |
 | Alcance | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Scope] |
-| Reutilización del Proyecto Base | \[Enlace Wiki\] |
+| Reutilización del Proyecto Base | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Base-Project-Reuse] |
 | Arquitectura del Sistema | \[Enlace Wiki\] |
 | Modelo Cloud y Responsabilidad Compartida | \[Enlace Wiki\] |
 | Organización del Proyecto y Flujo de Trabajo | \[Enlace Wiki\] |
