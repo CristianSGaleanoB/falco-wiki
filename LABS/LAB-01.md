@@ -60,7 +60,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | US-03 | Integración Continua | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/3 |
 | US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | \[Issue\] |
 | US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | \[Issue\] |
-| US-06 | Diseño inicial de seguridad | Facundo Villoldo | \[Issue\] |
+| US-06 | Diseño inicial de seguridad | Facundo Villoldo | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/6 |
 | US-07 | Entrega final PDF | Facundo Villoldo | \[Issue\] |
 
 ## 5. Documentación técnica
