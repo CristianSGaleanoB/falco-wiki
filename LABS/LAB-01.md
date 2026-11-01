@@ -70,10 +70,10 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | Descripción General del Proyecto | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Overview] |
 | Alcance | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Scope] |
 | Reutilización del Proyecto Base | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Base-Project-Reuse] |
-| Arquitectura del Sistema | \[Enlace Wiki\] |
+| Arquitectura del Sistema | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/System-Architecture] |
 | Modelo Cloud y Responsabilidad Compartida | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Cloud-Model-and-Shared-Responsibility] |
 | Organización del Proyecto y Flujo de Trabajo | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Project-Organization-and-Workflow] |
-| Integración Continua y Entrega | \[Enlace Wiki\] |
+| Integración Continua y Entrega | \[https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Continuous-Integration-and-Delivery] |
 | Seguridad | \[Enlace Wiki\] |
 | Decisiones Técnicas | \[Enlace Wiki\] |
 
