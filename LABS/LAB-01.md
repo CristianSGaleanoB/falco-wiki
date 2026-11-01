@@ -1,5 +1,5 @@
 ---
-title: LABS/LAB 01
+title: LAB 01
 ---
 # Lab 01: Diseño Inicial de Infraestructura y Seguridad
 
