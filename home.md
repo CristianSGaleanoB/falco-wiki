@@ -34,4 +34,4 @@ Short paragraph describing what the system is, what it does, and the goal of the
 ## Repository
 
 - Source code: `<repository-url>`
-- Kanban board: `<board-url>`
+- Issue board: `https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/boards#/`
