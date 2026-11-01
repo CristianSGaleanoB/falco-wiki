@@ -56,7 +56,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | Issue | Actividad | Responsable | Evidencia |
 |-------|-----------|-------------|-----------|
 | US-01 | Configuración Kanban | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/1 |
-| US-02 | Migración del proyecto Qatu | Cristian Galeano | \[Issue\] |
+| US-02 | Migración del proyecto Qatu | Cristian Galeano | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/2 |
 | US-03 | Integración Continua | Cristian Galeano | \[Issue\] |
 | US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | \[Issue\] |
 | US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | \[Issue\] |
