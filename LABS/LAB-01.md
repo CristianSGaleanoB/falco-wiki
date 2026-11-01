@@ -1,7 +1,7 @@
 ---
-title: LAB 01
+title: 'Lab 01: Diseño Inicial de Infraestructura y Seguridad'
 ---
-# Lab 01: Diseño Inicial de Infraestructura y Seguridad
+# 
 
 **Proyecto:** Qatu Marketplace\
 **Curso:** Administración de Sistemas\
