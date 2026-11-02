@@ -19,8 +19,6 @@ Establecer las bases organizativas, técnicas y de seguridad del Capstone Projec
 
 ### Resumen ejecutivo
 
-\[Completar al finalizar el laboratorio con las actividades realizadas y los principales resultados obtenidos.\]
-
 ## 2. Organización del equipo
 
 | Responsable | Actividades asignadas |
@@ -79,7 +77,9 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 
 ## 6. Resultados y conclusiones
 
-\[Completar al finalizar el laboratorio con los principales resultados, dificultades encontradas y próximos pasos.\]
+En este laboratorio establecimos las bases técnicas y de oraganización del Capstone Project a partir de la aplicación Qatu Marketplace que desarrollamos en un  curso anterior. Configuramos un tablero Kanban para gestionar las tareas, organizamos los repositorios por componentes y definimos una estructura inicial de trabajo basada en GitLab, integración continua y documentación en la Wiki del proyecto.
+
+Además, elaboramos el diseño inicial de seguridad, contemplando medidas de hardening, el modelo Zero Trust y la microsegmentación lógica. Como próximos pasos, buscaremos consolidar estas configuraciones, validar los pipelines de CI y continuar ampliando la documentación a medida que avance el curso. Esta primera etapa nos permitió distribuir responsabilidades y establecer una base de trabajo para el desarrollo del proyecto.
 
 ## 7. Entrega final
 
