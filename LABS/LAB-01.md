@@ -59,7 +59,7 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 | US-04 | Proyecto y arquitectura | Victor Realpe / Zaid Pantoja | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/4 |
 | US-05 | Cloud y organización | Victor Realpe / Zaid Pantoja | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/5 |
 | US-06 | Diseño inicial de seguridad | Facundo Villoldo | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/6 |
-| US-07 | Entrega final PDF | Facundo Villoldo | \[Issue\] |
+| US-07 | Entrega final PDF | Facundo Villoldo | https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/work_items/7 |
 
 ## 5. Documentación técnica
 
@@ -80,9 +80,3 @@ Las actividades, sus criterios de aceptación y las evidencias de ejecución se 
 En este laboratorio establecimos las bases técnicas y de oraganización del Capstone Project a partir de la aplicación Qatu Marketplace que desarrollamos en un  curso anterior. Configuramos un tablero Kanban para gestionar las tareas, organizamos los repositorios por componentes y definimos una estructura inicial de trabajo basada en GitLab, integración continua y documentación en la Wiki del proyecto.
 
 Además, elaboramos el diseño inicial de seguridad, contemplando medidas de hardening, el modelo Zero Trust y la microsegmentación lógica. Como próximos pasos, buscaremos consolidar estas configuraciones, validar los pipelines de CI y continuar ampliando la documentación a medida que avance el curso. Esta primera etapa nos permitió distribuir responsabilidades y establecer una base de trabajo para el desarrollo del proyecto.
-
-## 7. Entrega final
-
-**Documento PDF:** \[Referencia al archivo\]\
-**Plataforma de entrega:** Canvas\
-**Laboratorio:** Actividad #1, Semana 1
