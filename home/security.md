@@ -25,14 +25,6 @@ En Qatu Marketplace se propone aplicar los siguientes principios:
 - Protección de las comunicaciones: utilizar HTTPS para las comunicaciones externas y proteger las comunicaciones internas cuando corresponda.
 - Monitoreo: registrar eventos relevantes para identificar posibles accesos indebidos.
 
-### Autenticación, autorización y mínimo privilegio
-
-**Autenticación:** permite verificar quién es el usuario. Por ejemplo, Qatu deberá comprobar las credenciales al iniciar sesión antes de permitir el acceso a funciones protegidas
-
-**Autorización:** determina qué acciones puede realizar un usuario autenticado. Por ejemplo, un cliente podrá gestionar sus propias operaciones, mientras que un administrador podrá acceder a las funciones administrativas que tenga asignadas
-
-**Mínimo privilegio:** limita los permisos a lo estrictamente necesario. Por ejemplo, el frontend no deberá conectarse directamente a la base de datos; las operaciones sobre los datos se realizarán a través del backend, con permisos controlados
-
 ## 3. Microsegmentación
 
 ### Esquema lógico
