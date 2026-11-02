@@ -31,7 +31,7 @@ En Qatu Marketplace se propone aplicar los siguientes principios:
 
 El siguiente diagrama representa una propuesta conceptual de segmentación para Qatu Marketplace.
 
-```
+```plantuml
 @startuml
 title Qatu Marketplace - Microsegmentación
 
