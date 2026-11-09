@@ -36,3 +36,27 @@ This document serves as a living Architecture Decision Record (ADR) repository f
 * Evaluated Alternative: Maintaining the Docker Compose Blue-Green topology as the permanent production deployment architecture.
 * Decision: Restrict Docker Compose usage strictly to local microservice development and transition the primary production architecture to Kubernetes (MicroK8s in early phases, managed Kubernetes in late phases) enhanced with Horizontal Pod Autoscalers (HPA).
 * Technical Justification: Kubernetes provides self-healing pod recovery, zero-downtime rolling updates, native ingress routing, and dynamic pod autoscaling based on live resource metrics, capabilities that cannot be natively matched by Docker Compose without custom external tooling.
+
+### ADR 06: Slim, Reproducible Application Images
+* Context: The Backend and Frontend must be published as container images that can be deployed later on Kubernetes.
+* Evaluated Alternative: Floating base image tags, installing development dependencies, and serving the Frontend with the Vite development server.
+* Decision: Pin the Backend to `node:20.19-alpine` with `npm ci --omit=dev`, and build the Frontend in multiple stages so the final image is `nginx:alpine` serving only static files. Local environment and credential files are excluded through `.dockerignore`.
+* Technical Justification: The pinned version matches the CI pipeline, final images carry no build tooling or development dependencies, and published images cannot include local secrets.
+
+### ADR 07: Centralized Compose Stack with Versioned Database Initialization
+* Context: The Backend cannot start without PostgreSQL, and the `purchases` table has no Sequelize model, so `sequelize.sync` alone fails at startup. The inherited Frontend compose file depends on missing certificates and unresolvable hostnames.
+* Evaluated Alternative: One compose file per application, an external database, or changing application code to add the missing model.
+* Decision: Define `db`, `backend`, and `frontend` in a single `docker-compose.yml` in the `infrastructure` repository, and initialize PostgreSQL by mounting the Backend's versioned SQL scripts into `/docker-entrypoint-initdb.d`.
+* Technical Justification: The whole stack is declared in one place and reuses the schema already versioned with the application, without changing application behavior. PostgreSQL is not published to the host, which reduces its exposure.
+
+### ADR 08: Restart Policy, Named Volumes, and Unversioned Environment Files
+* Context: Containers must recover from process failures and keep data when recreated, and sensitive values must stay out of Git.
+* Evaluated Alternative: No restart policy, data stored in the container layer, and values written directly into the compose file.
+* Decision: Use `restart: unless-stopped`, named volumes for database data and uploads, and an unversioned `.env` file documented by `env.example`. `DB_SSL` is left unset because the application enables SSL for any non-empty value, including `false`.
+* Technical Justification: Services recover automatically while manual stops are respected, data outlives containers, and secrets are kept out of the repositories.
+
+### ADR 09: Traceable Image Tags and Manual Publication
+* Context: Each published image must be traceable to a specific commit on `main`.
+* Evaluated Alternative: Using only the `latest` tag, or adding a CI/CD publication job at this stage.
+* Decision: Publish each image with the delivery tag `actividad-2-entrega` and the short hash of its commit, using the Docker CLI against the GitLab Container Registry.
+* Technical Justification: The delivery tag identifies the submission and the hash identifies the exact source. Manual publication is sufficient at this stage, and the same tags can be produced by CI/CD later.
