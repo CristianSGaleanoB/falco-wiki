@@ -2,7 +2,7 @@
 
 ## Objetivo y estado
 
-Desplegar el frontend y el backend de Qatu en una máquina virtual local con MicroK8s, a partir de la configuración de contenedores existente. En la prueba realizada, los cuatro pods quedaron en ejecución, el backend respondió por HTTP y el frontend abrió en un navegador. La integración de los manifiestos en `main` está pendiente.
+Desplegar el frontend y el backend de Qatu en una máquina virtual local con MicroK8s, a partir de la configuración de contenedores existente. En la prueba realizada, los cuatro pods quedaron en ejecución, el backend respondió por HTTP y el frontend abrió en un navegador. Los manifiestos se integraron en `main` mediante la [Merge Request !4](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/merge_requests/4), con el commit de integración `9cfe56a5e77bd51885961993295529f1491f7f3f`.
 
 ## Contenerización y orquestación
 
@@ -39,7 +39,6 @@ El primer intento de despliegue agotó el tiempo de espera. Después de reinicia
 - El broker MQTT admite conexiones anónimas dentro del clúster; no se validó la mensajería en tiempo real. Esta configuración no es adecuada para producción.
 - Los Secrets de Kubernetes no se cifran por el solo hecho de estar codificados en base64. El cifrado del almacén de MicroK8s y del archivo local de credenciales no se ha comprobado ni configurado en esta práctica.
 - El acceso del navegador se realizó mediante túnel SSH, no mediante acceso directo a la IP de la VM. Tampoco se validaron Ingress, alta disponibilidad ni escalado automático para Qatu.
-- Está pendiente integrar los manifiestos en `main` y actualizar en el informe el commit definitivo y los enlaces de entrega.
 
 ## Referencias
 
