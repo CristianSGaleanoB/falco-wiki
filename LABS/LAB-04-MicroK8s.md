@@ -33,12 +33,7 @@ La base de datos utiliza los archivos SQL versionados del backend para inicializ
 
 El primer intento de despliegue agotó el tiempo de espera. Después de reiniciar la VM y esperar el arranque de los componentes de MicroK8s, los recursos anteriores pasaron a estado listo sin volver a ejecutar el script. Las capturas de estas comprobaciones forman parte del informe individual del laboratorio.
 
-## Limitaciones y pendientes
-
-- La carga de la página y la respuesta de la API no prueban el inicio de sesión, todas las funcionalidades ni la estabilidad a largo plazo.
-- El broker MQTT admite conexiones anónimas dentro del clúster; no se validó la mensajería en tiempo real. Esta configuración no es adecuada para producción.
-- Los Secrets de Kubernetes no se cifran por el solo hecho de estar codificados en base64. El cifrado del almacén de MicroK8s y del archivo local de credenciales no se ha comprobado ni configurado en esta práctica.
-- El acceso del navegador se realizó mediante túnel SSH, no mediante acceso directo a la IP de la VM. Tampoco se validaron Ingress, alta disponibilidad ni escalado automático para Qatu.
+El broker MQTT está configurado para admitir conexiones anónimas dentro del clúster, por lo que esta configuración corresponde al entorno del laboratorio. Los Secrets de Kubernetes codificados en base64 no se cifran por ese solo hecho.
 
 ## Referencias
 
