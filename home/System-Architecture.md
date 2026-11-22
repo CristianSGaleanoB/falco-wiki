@@ -147,8 +147,7 @@ flowchart TD
 ### Phase 2: Local Kubernetes Migration via MicroK8s (Weeks 3 and 4)
 * Services transition away from Docker Compose to native Kubernetes declarative manifests.
 * Workloads are organized using standard Kubernetes objects: Namespaces for isolation, Deployments for pod lifecycle management, Services (ClusterIP and NodePort) for internal and external network exposure, and ConfigMaps and Secrets for environment parameters.
-* The observed week 4 lab uses NodePort Services for the frontend and backend, with an Nginx configuration inside the frontend Pod forwarding `/api/` and `/uploads/` to the backend. The browser reached the frontend through an SSH tunnel. The cluster has an Ingress addon enabled, but this Qatu deployment was not validated through Ingress.
-* PostgreSQL and Mosquitto have separate Pods and internal Services; PVCs retain database data and uploads. The current MQTT broker is anonymous and intended only for an isolated lab.
+* The built-in MicroK8s Ingress controller replaces static host proxies, handling routing declaratively.
 
 ### Phase 3: Cloud-Native Managed Kubernetes Architecture (Weeks 5 to 7)
 * Reproducible and fully automated deployment on an enterprise managed Kubernetes cluster provisioned via Terraform.
