@@ -66,3 +66,15 @@ docker push <image>:<short-hash>
 ```
 
 The registry URL is lowercase because Docker does not allow uppercase image names, even though the GitLab project path has uppercase characters.
+
+## 6. Local MicroK8s lab (week 4)
+
+The lab migrated the frontend, backend, PostgreSQL, and Mosquitto to a single-node MicroK8s cluster. Kompose converted the Compose file as an initial exercise; its output required adjustments because it did not generate a database Service and could not transfer the host SQL mounts directly. The infrastructure branch contains adapted manifests and a local deployment script; integration into `main` is pending.
+
+The script builds the frontend and backend from the sibling repositories, imports their images into MicroK8s, and creates the SQL ConfigMap and Secrets before applying the resources. It preserves existing Secrets and stops if the database PVC already exists but its password Secret is missing. Firebase web configuration is supplied at build time; the Admin credential is supplied separately and is not committed.
+
+The frontend and backend use NodePort Services on ports 30080 and 30300. PostgreSQL and Mosquitto use internal ClusterIP Services. The two PVCs store database data and backend uploads. Hostpath storage is appropriate for this single-node lab, not a production storage guarantee or a backup.
+
+In the observed VM, all four Pods reached `1/1 Running`, both PVCs were `Bound`, the backend root returned HTTP 200 with the API identity, and the frontend opened in a Windows browser through an SSH tunnel. These checks do not establish login, MQTT messaging, or long-term availability. The first rollout timed out. After a VM reboot, cluster components recovered and the resources became ready without rerunning the script.
+
+The MQTT broker accepts anonymous connections within the cluster and has no configured TLS or ACLs. This is a lab-only configuration. Kubernetes Secrets are not encrypted merely because their values are base64 encoded; encryption at rest and access controls must be configured and verified separately.

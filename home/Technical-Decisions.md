@@ -60,3 +60,10 @@ This document serves as a living Architecture Decision Record (ADR) repository f
 * Evaluated Alternative: Using only the `latest` tag, or adding a CI/CD publication job at this stage.
 * Decision: Publish each image with the delivery tag `actividad-2-entrega` and the short hash of its commit, using the Docker CLI against the GitLab Container Registry.
 * Technical Justification: The delivery tag identifies the submission and the hash identifies the exact source. Manual publication is sufficient at this stage, and the same tags can be produced by CI/CD later.
+
+### ADR 10: Adapted Kompose Output for the Local MicroK8s Lab
+* Context: The week 4 lab requires a local Kubernetes deployment starting from the existing Compose configuration. Kompose generated initial manifests, but did not create the database Service or reproduce the local SQL file mounts.
+* Evaluated alternative: Apply the generated files unchanged.
+* Decision: Review and adapt the generated structure, provide an internal Service for PostgreSQL, initialize its empty volume from the versioned SQL files, and expose frontend and backend with NodePort. Use local image builds for this lab.
+* Technical justification: The backend requires a reachable database and initialized schema. Separate Services provide stable names while Pods are replaced; PVCs retain database data and uploads. The local test confirmed the Pods and PVCs reached ready/bound states and the frontend and backend responded, but did not verify all application features.
+* Limitations: Firebase credentials are supplied separately. The lab script does not encrypt the source credential or Kubernetes datastore. Mosquitto allows anonymous internal connections and is not suitable for production. Ingress, real-time messaging, high availability, and autoscaling were not validated in this deployment.
