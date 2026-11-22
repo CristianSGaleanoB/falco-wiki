@@ -4,7 +4,7 @@
 
 Desplegar el frontend y el backend de Qatu en una máquina virtual local con MicroK8s, a partir de la configuración de contenedores existente. En la prueba realizada, los cuatro pods quedaron en ejecución, el backend respondió por HTTP y el frontend abrió en un navegador. La integración de los manifiestos en `main` está pendiente.
 
-## Entorno y conversión
+## Contenerización y orquestación
 
 - VM local `qatu-microk8s-lab`, Ubuntu 24.04 LTS y MicroK8s con Kubernetes `v1.35.6`.
 - Docker `29.1.3` para construir las imágenes y Kompose `1.38.0` para examinar la conversión desde Compose.
@@ -12,11 +12,13 @@ Desplegar el frontend y el backend de Qatu en una máquina virtual local con Mic
 
 Kompose generó manifiestos de prueba desde `docker-compose.yml` usando valores ficticios. La conversión mostró que no se generó el Service de PostgreSQL y que las rutas de los archivos SQL del host no se podían trasladar directamente. Los manifiestos se adaptaron antes del despliegue; no se presenta el archivo final como una conversión automática sin cambios.
 
-## Arquitectura y decisiones
+## Arquitectura del sistema
 
 El despliegue observado usa el namespace `qatu` y un pod para cada componente: frontend, backend, PostgreSQL y Mosquitto. Los Services exponen el frontend y el backend mediante NodePort, mientras que la base de datos y el broker quedan con ClusterIP. El proxy NGINX del frontend dirige las rutas de la API al backend.
 
 Se utilizaron dos solicitudes de almacenamiento persistente (PVC): `postgres-data` para PostgreSQL y `backend-uploads` para los archivos del backend. `hostpath-storage` asigna espacio en el disco de la VM; es una solución para este laboratorio de un nodo y no reemplaza una copia de seguridad.
+
+## Decisiones técnicas
 
 La base de datos utiliza los archivos SQL versionados del backend para inicializar un volumen vacío. El script genera una contraseña para una instalación nueva, conserva los Secrets existentes y se detiene si el PVC de PostgreSQL existe pero falta el Secret con su contraseña. La configuración web de Firebase se usa al construir el frontend; el archivo de la cuenta de servicio se proporciona por separado y no se incluye en Git.
 
