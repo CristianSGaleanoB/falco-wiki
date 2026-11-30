@@ -28,8 +28,8 @@ Introduction of Docker build stages that construct optimized production images a
 
 ### Week 5: Infrastructure as Code Integration (MicroK8s)
 Pipelines incorporate declarative infrastructure jobs:
-* terraform plan: Executes automatically on feature branches and Merge Requests, printing an infrastructure change summary for team review.
-* terraform apply: Executes upon merging into main, automatically provisioning and reconciling Kubernetes resources without manual intervention.
+* terraform plan: Executes automatically when the Backend or Frontend pipeline publishes a new image, printing an infrastructure change summary for team review.
+* terraform apply: Executes on main after manual approval, provisioning and reconciling Kubernetes resources, followed by an automated deployment verification. See [CI/CD Pipeline](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/CI-CD) for details.
 
 ### Week 7: Managed Kubernetes Rollouts and Automated Rollbacks
 Extends deployment targets to the enterprise managed Kubernetes cluster. Integrates automated post-deployment health probes; if newly scheduled pods fail readiness or liveness checks, the pipeline automatically triggers a deployment rollback to the previous stable state.

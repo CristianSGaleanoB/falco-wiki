@@ -60,3 +60,45 @@ This document serves as a living Architecture Decision Record (ADR) repository f
 * Evaluated Alternative: Using only the `latest` tag, or adding a CI/CD publication job at this stage.
 * Decision: Publish each image with the delivery tag `actividad-2-entrega` and the short hash of its commit, using the Docker CLI against the GitLab Container Registry.
 * Technical Justification: The delivery tag identifies the submission and the hash identifies the exact source. Manual publication is sufficient at this stage, and the same tags can be produced by CI/CD later.
+
+### ADR 10: Native Terraform Kubernetes Resources Instead of Applying YAML
+* Context: The stack was previously deployed to MicroK8s by applying YAML manifests with `kubectl`.
+* Evaluated Alternative: Applying the existing YAML files from Terraform through a manifest resource or a `kubectl` provider.
+* Decision: Define every object with the native `kubernetes_*_v1` resources of the `hashicorp/kubernetes` provider.
+* Technical Justification: Native resources are validated by the provider, show attribute-level differences in `terraform plan`, and can reference variables, generated secrets, and other resources directly.
+
+### ADR 11: GitLab-Managed Terraform HTTP State
+* Context: The Terraform state must be shared by pipeline jobs and protected against concurrent changes.
+* Evaluated Alternative: Local state files on the runner host or committed to the repository.
+* Decision: Store the state in the GitLab-managed HTTP backend under the name `microk8s`, authenticated with the CI job token.
+* Technical Justification: Provides locking and version history, keeps the state out of Git, and requires no additional credentials.
+
+### ADR 12: Self-Hosted Runners on the MicroK8s Host
+* Context: The cluster API is private, and the group's shared CI minutes quota was exhausted.
+* Evaluated Alternative: GitLab shared runners with the cluster API exposed to the internet.
+* Decision: Register project runners on the MicroK8s host: a shell executor tagged `microk8s` for plan, deploy, and verify jobs, and a Docker executor for the other jobs.
+* Technical Justification: The cluster API stays private and pipelines no longer depend on the shared minutes quota.
+
+### ADR 13: Short Commit SHA as Image Tag Passed Through a Multi-Project Trigger
+* Context: Each deployment must be traceable to a specific commit, while usually only one application changes per pipeline.
+* Evaluated Alternative: Deploying the `latest` tag for both applications.
+* Decision: Tag images with the short commit SHA and pass it to the `infrastructure` pipeline as `BACKEND_IMAGE_TAG` or `FRONTEND_IMAGE_TAG`. The tag that is not sent is read from the Terraform outputs stored in state.
+* Technical Justification: Deployments are reproducible and traceable, and the application that did not change keeps its current version.
+
+### ADR 14: Registry Pulls With a Short-Lived Job Token and Re-Planning With Planned Tags
+* Context: The cluster must pull private images, and the deploy job must apply exactly what was reviewed in the plan.
+* Evaluated Alternative: A stored registry access token, and resolving the tags again at deploy time.
+* Decision: Create the `gitlab-registry` pull secret from the short-lived `CI_JOB_TOKEN`. The deploy job re-plans and applies with the tags saved by the plan job in a dotenv artifact.
+* Technical Justification: No long-lived registry credentials are stored, and the applied tags always match the approved plan.
+
+### ADR 15: Adopting kubectl-Created Resources With Import Blocks
+* Context: The `qatu` namespace and its resources already existed, created with `kubectl`, and held database data and uploads.
+* Evaluated Alternative: Deleting the namespace and recreating everything with Terraform.
+* Decision: Use Terraform `import` blocks to adopt the existing resources (16 imported, 2 added, 16 changed, 0 destroyed) and remove the blocks after the apply.
+* Technical Justification: The resources came under Terraform management without data loss.
+
+### ADR 16: Manual Approval for Deployments on main
+* Context: Applying infrastructure changes affects the running environment.
+* Evaluated Alternative: Applying automatically after every successful plan.
+* Decision: `deploy:terraform` is a manual job on `main` linked to the `microk8s` environment.
+* Technical Justification: A team member reviews the plan before it is applied, and the environment keeps a history of deployments.
