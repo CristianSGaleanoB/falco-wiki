@@ -2,7 +2,7 @@
 
 ## Objetivo y estado
 
-Preparar una solución reproducible de observabilidad para Qatu en MicroK8s que permita consultar métricas, registros, trazas y alertas. Este documento es un borrador local de coordinación: todavía no acredita un despliegue ni un pipeline ejecutado para la semana 6.
+Preparar una solución reproducible de observabilidad para Qatu en MicroK8s que permita consultar métricas, registros, trazas y alertas. Esta página organiza la colaboración; todavía no acredita un despliegue ni un pipeline ejecutado para la semana 6.
 
 ## Reparto de trabajo
 
@@ -23,11 +23,25 @@ La implementación parte de las siguientes referencias de `main`:
 - [Backend: `c5d624d66103084941fac053b89def71451ba390`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/c5d624d66103084941fac053b89def71451ba390).
 - [Infraestructura: `78197e17b1f742e67922500d214f905321d35e2f`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/commit/78197e17b1f742e67922500d214f905321d35e2f).
 
-## Avance de Cristian: implementación local
+## Avance de Cristian: implementación preparada
 
-En las ramas locales `feature/observability-week6` se prepararon instrumentación de frontend y backend, métricas internas, configuración Terraform del stack, dashboard y alerta con receptor simulado. Se prepararon pruebas para los componentes; las ejecuciones locales reportaron 35 pruebas aprobadas en frontend y 13 en backend, además de validaciones simuladas de Terraform.
+En las ramas `feature/observability-week6` se prepararon instrumentación de frontend y backend, métricas internas, configuración Terraform del stack, dashboard y alerta con receptor simulado. Las ejecuciones locales reportaron 35 pruebas aprobadas en frontend y 25 en backend, además de validaciones simuladas de Terraform.
 
-Los cambios de semana 6 aún no tienen commits ni se han publicado. La revisión independiente quedó incompleta; no se ha verificado el despliegue real, la traza completa ni la entrega de una notificación en MicroK8s. Las referencias de la sección anterior son commits base de semana 5, no commits de estos cambios.
+Los cambios de semana 6 están publicados en la rama `feature/observability-week6` de cada repositorio:
+
+- [Frontend: `f76aafa37e6bc5becc27d09c54fe19b8c803fee1`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/commit/f76aafa37e6bc5becc27d09c54fe19b8c803fee1).
+- [Backend: `cd852983e00032983f342c5c214019fe949f4896`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/cd852983e00032983f342c5c214019fe949f4896) y [corrección `e94f780c6b0adfb54e7a7c6cd70765934201d088`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/e94f780c6b0adfb54e7a7c6cd70765934201d088).
+- [Infraestructura: `3162e1ef63e08c72b6c88c86e281e98678b3f0f5`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/commit/3162e1ef63e08c72b6c88c86e281e98678b3f0f5).
+
+La revisión independiente verificó las correcciones de privacidad en la configuración; aún no se ha verificado el despliegue real, la traza completa ni la entrega de una notificación en MicroK8s. Estos commits todavía no forman parte de `main`.
+
+## Pasos para la siguiente persona
+
+1. Obtener las ramas `feature/observability-week6` de los tres repositorios y confirmar que contienen los commits indicados arriba. Trabajar en una rama propia; no modificar directamente `main`.
+2. Persona 2: revisar el dashboard y las consultas de Prometheus y Loki en `infrastructure/terraform/observability/config/`. Preparar paneles y explicar cómo interpretar disponibilidad, solicitudes, errores y logs. La configuración actual recoge logs del backend, no de Nginx, para reducir la exposición de datos.
+3. Persona 3: revisar `config/alerts.yaml`, `config/alertmanager.yaml` y `config/webhook.py`; preparar una prueba de activación, recuperación y notificación simulada, sin incorporar credenciales al repositorio.
+4. Persona 4: preparar una VM Linux desechable con MicroK8s, acceso local y un runner aislado. Seguir `infrastructure/terraform/observability/README.md`; no utilizar el runner compartido ni un clúster remoto. Desplegar solo tras integrar las versiones del equipo y capturar métricas, logs, una traza FE→BE y la notificación.
+5. Cada integrante registra su contribución y sus evidencias en esta Wiki. Integrar mediante los MR acordados y validar los pipelines; la entrega exige commits o tags en `main` y evidencias reales.
 
 ## Arquitectura prevista
 
@@ -37,5 +51,6 @@ El frontend propaga el contexto de la solicitud al backend; un colector recibe l
 
 - Verificar la configuración del runner y utilizar un estado Terraform aislado para el entorno local.
 - Comprobar una traza real con frontend y backend, paneles de métricas y logs, y una alerta con notificación real o simulada.
-- Registrar los commits de semana 6 cuando existan y añadir los enlaces de los pipelines y las capturas reales.
+- Añadir los enlaces de los pipelines y las capturas reales.
+- Evaluar las observaciones posteriores a la revisión del backend: cierre durante el arranque, nuevas solicitudes en conexiones activas durante el drenaje, claridad del diagnóstico de apagado y prueba con una solicitud que finaliza dentro del plazo.
 - Integrar los cambios mediante el flujo acordado por el equipo; la rúbrica exige referencias que formen parte de `main`.
