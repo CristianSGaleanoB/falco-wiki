@@ -35,16 +35,15 @@ Instrumentamos el frontend y el backend para emitir métricas, logs estructurado
 
 | Repositorio | Instrumentación y decisión |
 | --- | --- |
-| Frontend | El trazado del navegador está desactivado por defecto. Se activa sin recompilar cuando el servidor publica `/qatu-observability-config.json` con `{"tracingEnabled":true}`. Con el trazado activo, cada `fetch` a `/api` del mismo origen lleva un encabezado W3C `traceparent`, y los spans se envían por lotes a `POST /otel/v1/traces` con el servicio `qatu-frontend`. Los spans solo guardan método, código de estado y un tipo de fallo genérico; no guardan URL, encabezados, cuerpos ni credenciales. |
-| Backend | Un middleware registra `http_requests_total` y el histograma `http_request_duration_seconds` con las etiquetas `method`, `route` y `status_code`. La ruta se guarda como plantilla de Express para evitar una serie por cada URL. Las métricas se publican en un listener separado (`OBSERVABILITY_METRICS_PORT=9464`), nunca en el puerto de la API. Cada solicitud escribe un evento JSON `http_request` con `trace_id` y `span_id`. Con `OTEL_EXPORTER_OTLP_ENDPOINT`, el backend continúa la traza recibida en `traceparent` y la exporta como `qatu-backend`. |
-| Infraestructura | La raíz `infrastructure/terraform/observability` despliega Prometheus, Grafana, Loki, Alloy, Tempo, OpenTelemetry Collector, Alertmanager y un receptor de notificaciones simulado en el namespace `observability`. El overlay de Kustomize (`deploy-local.sh ... --observability`) habilita en Qatu el listener de métricas, el servicio interno `backend-metrics:9464`, el envío OTLP del backend y la ruta de Nginx `/otel/v1/traces` hacia el Collector. |
+| Frontend | El trazado del navegador está desactivado por defecto. Se activa sin recompilar cuando el servidor publica `/qatu-observability-config.json` con `{"tracingEnabled":true}`. Con el trazado activo, cada `fetch` a `/api` del mismo origen lleva un encabezado W3C `traceparent`, y los spans se envían por lotes a `POST /otel/v1/traces` con el servicio `qatu-frontend` ([`src/services/api/apiTelemetry.js`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/blob/f76aafa37e6bc5becc27d09c54fe19b8c803fee1/src/services/api/apiTelemetry.js), [`src/services/api/apiClient.js`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/blob/f76aafa37e6bc5becc27d09c54fe19b8c803fee1/src/services/api/apiClient.js)). Los spans solo guardan método, código de estado y un tipo de fallo genérico; no guardan URL, encabezados, cuerpos ni credenciales. |
+| Backend | Un middleware registra `http_requests_total` y el histograma `http_request_duration_seconds` con las etiquetas `method`, `route` y `status_code`. La ruta se guarda como plantilla de Express para evitar una serie por cada URL. Las métricas se publican en un listener separado (`OBSERVABILITY_METRICS_PORT=9464`), nunca en el puerto de la API. Cada solicitud escribe un evento JSON `http_request` con `trace_id` y `span_id`. Con `OTEL_EXPORTER_OTLP_ENDPOINT`, el backend continúa la traza recibida en `traceparent` y la exporta como `qatu-backend` ([`http.js`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/blob/e94f780c6b0adfb54e7a7c6cd70765934201d088/src/infrastructure/observability/http.js), [`tracing.js`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/blob/e94f780c6b0adfb54e7a7c6cd70765934201d088/src/infrastructure/observability/tracing.js)). |
+| Infraestructura | La raíz [`infrastructure/terraform/observability`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/tree/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9/infrastructure/terraform/observability) despliega Prometheus, Grafana, Loki, Alloy, Tempo, OpenTelemetry Collector, Alertmanager y un receptor de notificaciones simulado en el namespace `observability`. El [overlay de Kustomize](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/tree/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9/infrastructure/observability/qatu-overlay) ([`deploy-local.sh`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9/infrastructure/k8s/deploy-local.sh) `... --observability`) habilita en Qatu el listener de métricas, el servicio interno `backend-metrics:9464`, el envío OTLP del backend y la ruta de Nginx `/otel/v1/traces` hacia el Collector. |
 
-### Recorrido de una solicitud
+### Recorrido de una traza
 
 1. El navegador llama a `/api/...`; el frontend crea un span y añade `traceparent`.
 2. Nginx reenvía la solicitud a Express. El backend crea un span hijo con el mismo `trace_id`, actualiza sus métricas y escribe el evento JSON.
 3. El navegador envía su span a `/otel/v1/traces` y el backend envía el suyo al Collector; el Collector los entrega a Tempo.
-4. Prometheus consulta `backend-metrics:9464/metrics` cada 15 segundos y Alloy envía a Loki los logs de los pods `app=backend`. Los logs de Nginx no se recogen, porque pueden contener IP de clientes y parámetros de URL.
 
 ### Decisiones de despliegue con Terraform
 
@@ -54,7 +53,7 @@ Instrumentamos el frontend y el backend para emitir métricas, logs estructurado
 - **Acceso:** Grafana se abre como Viewer anónimo con acceso a Explore. Ningún servicio se expone con NodePort; se accede mediante `port-forward` a `127.0.0.1`.
 - **CI:** el pipeline de infraestructura valida el formato, ejecuta `terraform validate` y `terraform test` con un proveedor simulado, `promtool` y `amtool`. Los jobs `plan/deploy/verify:observability-lab` son manuales y solo se ejecutan en una rama protegida con un runner propio etiquetado `qatu-observability-local`.
 
-La guía paso a paso está en `infrastructure/terraform/observability/README.md`.
+La guía paso a paso está en [`infrastructure/terraform/observability/README.md`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9/infrastructure/terraform/observability/README.md).
 
 ### Validación en un clúster local
 
@@ -63,11 +62,10 @@ Ejecutamos la aplicación real en un clúster MicroK8s 1.32 aislado (Ubuntu 24.0
 | Verificación | Resultado observado |
 | --- | --- |
 | Pipelines de la rama | Correctos: [frontend 3159103314](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/pipelines/3159103314) (35 pruebas), [backend 3159103343](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/pipelines/3159103343) (25 pruebas) e [infraestructura 3160882746](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/pipelines/3160882746). |
-| `bash scripts/verify.sh` | Terminó con código 0: ocho despliegues listos, scrape de Qatu activo, dashboard provisionado y Loki, Tempo y Alertmanager disponibles. |
+| [`scripts/verify.sh`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9/infrastructure/terraform/observability/scripts/verify.sh) | Terminó con código 0: ocho despliegues listos, scrape de Qatu activo, dashboard provisionado y Loki, Tempo y Alertmanager disponibles. |
 | Solicitud desde el navegador | Una búsqueda de productos generó `GET /api/products/search` (200) y `POST /otel/v1/traces` (200). |
 | Traza FE→BE | En Tempo, la traza `b88085ac7f6ca3b1ccd325b81bb44159` contiene dos servicios: `qatu-frontend GET` (48,2 ms) y su hijo `qatu-backend GET /api/products/search` (37,8 ms). |
 | Correlación con logs | En Loki, el evento `http_request` de esa búsqueda tiene el mismo `trace_id` y una duración de 38,2 ms. |
-| Alerta y notificación | Al detener el objetivo de métricas, `QatuBackendMetricsUnavailable` pasó a `firing` y el receptor registró `simulated_notification` con estado `firing`; al restaurarlo registró `resolved`. |
 
 ![Traza frontend-backend en Tempo](uploads/c46409c8c8504632ab60355a967493e7/image.jpg){width=900}
 
