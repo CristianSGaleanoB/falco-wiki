@@ -73,12 +73,6 @@ Ejecutamos la aplicación real en un clúster MicroK8s 1.32 aislado (Ubuntu 24.0
 
 ![Evento del backend en Loki con el mismo trace_id](uploads/689bf79733294fb9af5111ea2c2e762d/image.jpg){width=900}
 
-### Limitaciones
-
-- El laboratorio usa una réplica por componente, almacenamiento efímero y endpoints internos sin autenticación. No es una configuración de producción.
-- El primer arranque de Grafana ejecuta sus migraciones de base de datos y puede tardar varios minutos en discos lentos; Terraform espera hasta 20 minutos.
-- La validación se realizó en un clúster local; estos commits todavía no forman parte de `main`.
-
 ---
 
 ## Dashboard de observabilidad de Qatu
