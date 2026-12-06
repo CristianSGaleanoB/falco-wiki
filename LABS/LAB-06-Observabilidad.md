@@ -2,7 +2,7 @@
 
 ## Objetivo y estado
 
-Preparar una solución reproducible de observabilidad para Qatu en MicroK8s que permita consultar métricas, registros, trazas y alertas. Esta página organiza la colaboración; todavía no acredita un despliegue ni un pipeline ejecutado para la semana 6.
+Preparar una solución reproducible de observabilidad para Qatu en MicroK8s que permita consultar métricas, registros, trazas y alertas. La instrumentación, el stack y el dashboard se validaron en un clúster MicroK8s local; la integración en `main` sigue pendiente.
 
 ## Reparto de trabajo
 
@@ -23,37 +23,61 @@ La implementación parte de las siguientes referencias de `main`:
 - [Backend: `c5d624d66103084941fac053b89def71451ba390`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/c5d624d66103084941fac053b89def71451ba390).
 - [Infraestructura: `78197e17b1f742e67922500d214f905321d35e2f`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/commit/78197e17b1f742e67922500d214f905321d35e2f).
 
-## Avance de Cristian: implementación preparada
+## Instrumentación y despliegue de observabilidad de Qatu
 
-En las ramas `feature/observability-week6` se prepararon instrumentación de frontend y backend, métricas internas, configuración Terraform del stack, dashboard y alerta con receptor simulado. Las ejecuciones locales reportaron 35 pruebas aprobadas en frontend y 25 en backend, además de validaciones simuladas de Terraform.
-
-Los cambios de semana 6 están publicados en la rama `feature/observability-week6` de cada repositorio:
+Instrumentamos el frontend y el backend para emitir métricas, logs estructurados y trazas distribuidas, y preparamos con Terraform el stack que recibe esas señales en MicroK8s. El trabajo está en la rama `feature/observability-week6` de los tres repositorios:
 
 - [Frontend: `f76aafa37e6bc5becc27d09c54fe19b8c803fee1`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/commit/f76aafa37e6bc5becc27d09c54fe19b8c803fee1).
-- [Backend: `cd852983e00032983f342c5c214019fe949f4896`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/cd852983e00032983f342c5c214019fe949f4896) y [corrección `e94f780c6b0adfb54e7a7c6cd70765934201d088`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/e94f780c6b0adfb54e7a7c6cd70765934201d088).
-- [Infraestructura: `3162e1ef63e08c72b6c88c86e281e98678b3f0f5`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/commit/3162e1ef63e08c72b6c88c86e281e98678b3f0f5).
+- [Backend: `e94f780c6b0adfb54e7a7c6cd70765934201d088`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/commit/e94f780c6b0adfb54e7a7c6cd70765934201d088).
+- [Infraestructura: `8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/commit/8b7c0ad82c96a1c56ce1e42ef22171b71ae6fdb9).
 
-La revisión independiente verificó las correcciones de privacidad en la configuración; aún no se ha verificado el despliegue real, la traza completa ni la entrega de una notificación en MicroK8s. Estos commits todavía no forman parte de `main`.
+### Señales emitidas por cada repositorio
 
-## Pasos para la siguiente persona
+| Repositorio | Instrumentación y decisión |
+| --- | --- |
+| Frontend | El trazado del navegador está desactivado por defecto. Se activa sin recompilar cuando el servidor publica `/qatu-observability-config.json` con `{"tracingEnabled":true}`. Con el trazado activo, cada `fetch` a `/api` del mismo origen lleva un encabezado W3C `traceparent`, y los spans se envían por lotes a `POST /otel/v1/traces` con el servicio `qatu-frontend`. Los spans solo guardan método, código de estado y un tipo de fallo genérico; no guardan URL, encabezados, cuerpos ni credenciales. |
+| Backend | Un middleware registra `http_requests_total` y el histograma `http_request_duration_seconds` con las etiquetas `method`, `route` y `status_code`. La ruta se guarda como plantilla de Express para evitar una serie por cada URL. Las métricas se publican en un listener separado (`OBSERVABILITY_METRICS_PORT=9464`), nunca en el puerto de la API. Cada solicitud escribe un evento JSON `http_request` con `trace_id` y `span_id`. Con `OTEL_EXPORTER_OTLP_ENDPOINT`, el backend continúa la traza recibida en `traceparent` y la exporta como `qatu-backend`. |
+| Infraestructura | La raíz `infrastructure/terraform/observability` despliega Prometheus, Grafana, Loki, Alloy, Tempo, OpenTelemetry Collector, Alertmanager y un receptor de notificaciones simulado en el namespace `observability`. El overlay de Kustomize (`deploy-local.sh ... --observability`) habilita en Qatu el listener de métricas, el servicio interno `backend-metrics:9464`, el envío OTLP del backend y la ruta de Nginx `/otel/v1/traces` hacia el Collector. |
 
-1. Obtener las ramas `feature/observability-week6` de los tres repositorios y confirmar que contienen los commits indicados arriba. Trabajar en una rama propia; no modificar directamente `main`.
-2. Persona 2: revisar el dashboard y las consultas de Prometheus y Loki en `infrastructure/terraform/observability/config/`. Preparar paneles y explicar cómo interpretar disponibilidad, solicitudes, errores y logs. La configuración actual recoge logs del backend, no de Nginx, para reducir la exposición de datos.
-3. Persona 3: revisar `config/alerts.yaml`, `config/alertmanager.yaml` y `config/webhook.py`; preparar una prueba de activación, recuperación y notificación simulada, sin incorporar credenciales al repositorio.
-4. Persona 4: preparar una VM Linux desechable con MicroK8s, acceso local y un runner aislado. Seguir `infrastructure/terraform/observability/README.md`; no utilizar el runner compartido ni un clúster remoto. Desplegar solo tras integrar las versiones del equipo y capturar métricas, logs, una traza FE→BE y la notificación.
-5. Cada integrante registra su contribución y sus evidencias en esta Wiki. Integrar mediante los MR acordados y validar los pipelines; la entrega exige commits o tags en `main` y evidencias reales.
+### Recorrido de una solicitud
 
-## Arquitectura prevista
+1. El navegador llama a `/api/...`; el frontend crea un span y añade `traceparent`.
+2. Nginx reenvía la solicitud a Express. El backend crea un span hijo con el mismo `trace_id`, actualiza sus métricas y escribe el evento JSON.
+3. El navegador envía su span a `/otel/v1/traces` y el backend envía el suyo al Collector; el Collector los entrega a Tempo.
+4. Prometheus consulta `backend-metrics:9464/metrics` cada 15 segundos y Alloy envía a Loki los logs de los pods `app=backend`. Los logs de Nginx no se recogen, porque pueden contener IP de clientes y parámetros de URL.
 
-El frontend propaga el contexto de la solicitud al backend; un colector recibe las trazas y las envía al sistema de consulta. Prometheus recopila métricas, Alloy recopila logs y Grafana permite visualizar las señales. Las métricas de aplicación se habilitan en un servicio interno separado; el trazado del navegador es optativo. Esta descripción corresponde al diseño implementado localmente y requiere validación integral en un clúster.
+### Decisiones de despliegue con Terraform
 
-## Evidencias y decisiones pendientes
+- **Estado aislado:** la raíz usa un backend `local` y no lee el estado del clúster compartido. Cada persona indica su propia ruta de estado al ejecutar `terraform init`.
+- **Clúster local obligatorio:** el proveedor solo acepta un kubeconfig con un único contexto `qatu-observability-local` y un endpoint de loopback (`127.0.0.1` o `localhost`). Así se evita desplegar por error en un clúster remoto.
+- **Variables y outputs:** `kubeconfig_path`, `qatu_namespace` (por defecto `qatu`) y `backend_metrics_address` permiten reutilizar el stack. Los outputs indican el namespace, el endpoint OTLP interno, la ruta de trazas del navegador, los endpoints internos de cada servicio y el objetivo de métricas del backend.
+- **Acceso:** Grafana se abre como Viewer anónimo con acceso a Explore. Ningún servicio se expone con NodePort; se accede mediante `port-forward` a `127.0.0.1`.
+- **CI:** el pipeline de infraestructura valida el formato, ejecuta `terraform validate` y `terraform test` con un proveedor simulado, `promtool` y `amtool`. Los jobs `plan/deploy/verify:observability-lab` son manuales y solo se ejecutan en una rama protegida con un runner propio etiquetado `qatu-observability-local`.
 
-- Verificar la configuración del runner y utilizar un estado Terraform aislado para el entorno local.
-- Comprobar una traza real con frontend y backend, paneles de métricas y logs, y una alerta con notificación real o simulada.
-- Añadir los enlaces de los pipelines y las capturas reales.
-- Evaluar las observaciones posteriores a la revisión del backend: cierre durante el arranque, nuevas solicitudes en conexiones activas durante el drenaje, claridad del diagnóstico de apagado y prueba con una solicitud que finaliza dentro del plazo.
-- Integrar los cambios mediante el flujo acordado por el equipo; la rúbrica exige referencias que formen parte de `main`.
+La guía paso a paso está en `infrastructure/terraform/observability/README.md`.
+
+### Validación en un clúster local
+
+Ejecutamos la aplicación real en un clúster MicroK8s 1.32 aislado (Ubuntu 24.04 desechable en WSL2, Terraform 1.9.8). Desplegamos Qatu con `deploy-local.sh`, aplicamos el stack con Terraform (28 recursos) y habilitamos el overlay con `--observability`.
+
+| Verificación | Resultado observado |
+| --- | --- |
+| Pipelines de la rama | Correctos: [frontend 3159103314](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/pipelines/3159103314) (35 pruebas), [backend 3159103343](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/pipelines/3159103343) (25 pruebas) e [infraestructura 3160882746](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/pipelines/3160882746). |
+| `bash scripts/verify.sh` | Terminó con código 0: ocho despliegues listos, scrape de Qatu activo, dashboard provisionado y Loki, Tempo y Alertmanager disponibles. |
+| Solicitud desde el navegador | Una búsqueda de productos generó `GET /api/products/search` (200) y `POST /otel/v1/traces` (200). |
+| Traza FE→BE | En Tempo, la traza `b88085ac7f6ca3b1ccd325b81bb44159` contiene dos servicios: `qatu-frontend GET` (48,2 ms) y su hijo `qatu-backend GET /api/products/search` (37,8 ms). |
+| Correlación con logs | En Loki, el evento `http_request` de esa búsqueda tiene el mismo `trace_id` y una duración de 38,2 ms. |
+| Alerta y notificación | Al detener el objetivo de métricas, `QatuBackendMetricsUnavailable` pasó a `firing` y el receptor registró `simulated_notification` con estado `firing`; al restaurarlo registró `resolved`. |
+
+![Traza frontend-backend en Tempo](uploads/c46409c8c8504632ab60355a967493e7/image.jpg){width=900}
+
+![Evento del backend en Loki con el mismo trace_id](uploads/689bf79733294fb9af5111ea2c2e762d/image.jpg){width=900}
+
+### Limitaciones
+
+- El laboratorio usa una réplica por componente, almacenamiento efímero y endpoints internos sin autenticación. No es una configuración de producción.
+- El primer arranque de Grafana ejecuta sus migraciones de base de datos y puede tardar varios minutos en discos lentos; Terraform espera hasta 20 minutos.
+- La validación se realizó en un clúster local; estos commits todavía no forman parte de `main`.
 
 ---
 
@@ -133,3 +157,14 @@ Desde la carpeta de infraestructure/terraform/observability/scripts se ejecuta b
 | Latencia p95 | Una curva con muestras durante la prueba. |
 | Eventos HTTP | Líneas de `/ok`, `/missing` y `/error`. Una línea de `/error` con `status_code: 500` confirma que el evento llegó a Grafana a través de Loki. |
 
+---
+
+## Pasos siguientes (temporal)
+
+> **Nota:** esta sección coordina el trabajo pendiente del equipo y debe borrarse antes de la entrega final.
+
+1. Obtener las ramas `feature/observability-week6` de los tres repositorios. Trabajar en una rama propia; no modificar directamente `main`.
+2. Persona 3: revisar `config/alerts.yaml`, `config/alertmanager.yaml` y `config/webhook.py`; preparar una prueba de activación, recuperación y notificación simulada, sin incorporar credenciales al repositorio.
+3. Persona 4: preparar una VM Linux desechable con MicroK8s, acceso local y un runner aislado. Seguir `infrastructure/terraform/observability/README.md`; no utilizar el runner compartido ni un clúster remoto. Capturar métricas, logs, una traza FE→BE y la notificación, y añadir los enlaces de los pipelines.
+4. Evaluar las observaciones posteriores a la revisión del backend: cierre durante el arranque, nuevas solicitudes en conexiones activas durante el drenaje, claridad del diagnóstico de apagado y prueba con una solicitud que finaliza dentro del plazo.
+5. Cada integrante registra su contribución y sus evidencias en esta Wiki. Integrar mediante los MR acordados y validar los pipelines; la rúbrica exige commits o tags en `main` y evidencias reales.
