@@ -11,7 +11,7 @@ Preparar una solución reproducible de observabilidad para Qatu en MicroK8s que 
 | 1. Cristian | Instrumentación de frontend y backend y base Terraform del stack. | Código, configuración reproducible, pruebas y guía de ejecución. |
 | 2. Victor R | Dashboards y consultas de métricas y logs. | Paneles versionados, consultas y explicación de interpretación con datos de prueba. |
 | 3. Facundo V | Alertas, notificación y automatización de pruebas. | Regla, receptor real o simulado y pruebas de activación y recuperación. |
-| 4 | Ejecución aislada y validación integral. | Resultados del despliegue y capturas de métricas, logs, traza completa y notificación. |
+| 4 Zaid | Ejecución aislada y validación integral. | Resultados del despliegue y capturas de métricas, logs, traza completa y notificación. |
 
 Cada persona documentará su contribución en la Wiki; el equipo integrará las evidencias y el PDF. Las personas 2 y 3 pueden trabajar con contratos y datos de prueba en paralelo, y la persona 4 puede preparar el entorno en paralelo. La ejecución integral requiere una versión ejecutable integrada.
 
@@ -149,14 +149,67 @@ Desde la carpeta de infraestructure/terraform/observability/scripts se ejecuta b
 | Latencia p95 | Una curva con muestras durante la prueba. |
 | Eventos HTTP | Líneas de `/ok`, `/missing` y `/error`. Una línea de `/error` con `status_code: 500` confirma que el evento llegó a Grafana a través de Loki. |
 
----
+## Alertas y notificación
 
-## Pasos siguientes (temporal)
+### Regla de alerta
 
-> **Nota:** esta sección coordina el trabajo pendiente del equipo y debe borrarse antes de la entrega final.
+Se definió la regla `QatuBackendMetricsUnavailable` (disponibilidad del servicio) en [`config/alerts.yaml`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/infrastructure/terraform/observability/config/alerts.yaml?ref_type=heads).
 
-1. Obtener las ramas `feature/observability-week6` de los tres repositorios. Trabajar en una rama propia; no modificar directamente `main`.
-2. Persona 3: revisar `config/alerts.yaml`, `config/alertmanager.yaml` y `config/webhook.py`; preparar una prueba de activación, recuperación y notificación simulada, sin incorporar credenciales al repositorio.
-3. Persona 4: preparar una VM Linux desechable con MicroK8s, acceso local y un runner aislado. Seguir `infrastructure/terraform/observability/README.md`; no utilizar el runner compartido ni un clúster remoto. Capturar métricas, logs, una traza FE→BE y la notificación, y añadir los enlaces de los pipelines.
-4. Evaluar las observaciones posteriores a la revisión del backend: cierre durante el arranque, nuevas solicitudes en conexiones activas durante el drenaje, claridad del diagnóstico de apagado y prueba con una solicitud que finaliza dentro del plazo.
-5. Cada integrante registra su contribución y sus evidencias en esta Wiki. Integrar mediante los MR acordados y validar los pipelines; la rúbrica exige commits o tags en `main` y evidencias reales.
+| Elemento | Valor |
+| --- | --- |
+| Condición evaluada | `up{job="qatu-backend"} == 0` |
+| Duración | `for: 1m` |
+| Severidad | `warning` |
+| Evaluación | cada 15 s |
+
+`up` vale 0 cuando Prometheus no logra recoger `/metrics`. Se eligió una señal de disponibilidad porque no depende del tráfico y se puede provocar y revertir de forma controlada, escalando el backend a 0 réplicas.
+
+### Notificación
+
+Prometheus envía la alerta a Alertmanager, que agrupa por `alertname` (`group_wait: 5s`, `group_interval: 30s`) y la reenvía al receptor `local-webhook` con `send_resolved: true`. El receptor es un webhook simulado ([`config/webhook.py`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/infrastructure/terraform/observability/config/webhook.py?ref_type=heads)) que escribe en stdout un evento `simulated_notification` con el estado (`firing` o `resolved`) y el número de alertas. Se usó un receptor simulado para no incorporar credenciales al repositorio.
+
+### Pruebas
+
+| Prueba                                                                                                                   | Resultado                                             |
+| ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `promtool test rules` sobre `tests/alerts.test.yaml` (pending a los 45 s, firing al minuto, resuelta al volver `up` a 1) | `SUCCESS`                                             |
+| `promtool check rules` y `amtool check-config`, con las versiones del CI (Prometheus v3.15.1, Alertmanager v0.30.1)      | `SUCCESS`                                             |
+| Webhook aislado con `curl`                                                                                               | 204 a `firing` y `resolved`; 400 a un estado inválido |
+| Jobs de CI `check:observability-rules` y `check:observability-alertmanager`                                              | Automatizados en cada pipeline                        |
+
+### Demostración en el clúster
+
+Se escaló el deployment `backend` a 0 réplicas, se esperó a que la alerta pasara a Firing, se consultó el log del webhook, se volvió a 1 réplica y se consultó de nuevo.
+
+![imagen](uploads/1d9fa0f8df335a18ccb63b94f3556d46/imagen.png){width=900 height=490}
+
+![imagen](uploads/3177dea325f644b2f92a05e5aca53aac/imagen.png){width=900 height=411}
+
+![imagen](uploads/397edf3c12a78e068c7f312e1b3009ff/imagen.png){width=900 height=513}
+
+![screenshot-2026-12-06_20-16-43-ghostty](uploads/4e46d2f45283ab8b5f05705f1abf4495/screenshot-2026-12-06_20-16-43-ghostty.png){width=702 height=141}
+
+Además, al aplicar el overlay de Qatu el backend se reinició y `backend-metrics` aún no tenía pod listo: la alerta se disparó y se resolvió sola, y el webhook registró `firing` y luego `resolved`.
+
+## Ejecución aislada y validación integral
+
+Se repitió la validación en una VM Ubuntu 24.04 desechable (VirtualBox, MicroK8s 1.35.6, Terraform 1.9.8), con su propio clúster y sin usar el runner ni el clúster compartidos.
+
+| Verificación                             | Resultado observado                                                                                                                                                                                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Despliegue de Qatu con `deploy-local.sh` | Cuatro pods en `Running`; el backend se reinició tres veces al arrancar porque la base de datos aún no estaba lista (`database_startup_failed`, fase `connect`) y se recuperó solo.                                                       |
+| Despliegue del stack                     | Pipeline de laboratorio: [URL_DEL_PIPELINE](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/pipelines/3161590043). Jobs: `plan`, `deploy`, `verify`. 28 recursos y ocho pods en `Running`. |
+| Runner                                   | Shell, protegido, etiqueta `qatu-observability-local`, instalado en la VM.                                                                                                                                                                |
+| `scripts/verify.sh`                      | Ocho rollouts, scrape activo, dashboard provisionado y Loki, Tempo y Alertmanager disponibles.                                                                                                                                            |
+| Métricas y logs                          | Dashboard `Qatu \| Observability` con datos y `{app="backend"}` en Loki.                                                                                                                                                                  |
+| Traza FE→BE                              | `POST /otel/v1/traces` exitoso y traza con spans de `qatu-frontend` y `qatu-backend` bajo el mismo trace ID.                                                                                                                              |
+
+![imagen](uploads/09eecb5bca54c2295cf879faa92b6efe/imagen.png){width=900 height=490}
+
+![imagen](uploads/25a19b3f3f46e77e407a2d7eebdb33bd/imagen.png){width=900 height=490}
+
+### Link ramas`main`
+
+- [Frontend, tag `actividad-6-entrega`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/frontend/-/tree/actividad-6-entrega?ref_type=tags) (`0c93de8f`)
+- [Backend, tag `actividad-6-entrega`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/tree/actividad-6-entrega?ref_type=tags) (`fad98f98`)
+- [Infraestructura, tag `actividad-6-entrega`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/tree/actividad-6-entrega?ref_type=tags) (`52219238`)
