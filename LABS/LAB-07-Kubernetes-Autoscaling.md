@@ -12,6 +12,8 @@ Desplegar el frontend y el backend de Qatu en Kubernetes con Terraform, escalar 
 | [Backend](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/backend/-/tree/actividad-7-entrega) | `fad98f98` | `actividad-7-entrega` |
 | [Infraestructura](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/tree/actividad-7-entrega) | `0ed355a7` | `actividad-7-entrega` |
 
+La [guía paso a paso](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/docs/lab-07-autoescalado.md) se integró en `main` después de la etiqueta, en el commit `82336609` de Infraestructura. Solo añade documentación.
+
 ## Cómo funciona el autoescalado
 
 ```mermaid
@@ -42,11 +44,17 @@ La definición está en [`autoscaling.tf`](https://gitlab.com/jala-university1/c
 
 ## Reproducirlo en cualquier equipo
 
-Solo se necesita Docker y Bash (en Windows, Git Bash). El script crea un clúster k3s desechable dentro de Docker y aplica la misma configuración de Terraform, con un estado propio que no toca el clúster ni el estado del equipo.
+La [guía paso a paso](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/docs/lab-07-autoescalado.md) explica qué hace cada pieza y cómo levantarlo desde cero. Ofrece dos caminos:
+
+| Camino | Qué hace | Necesita |
+| --- | --- | --- |
+| A. Clúster local | Crea un clúster k3s desechable dentro de Docker y aplica la misma configuración de Terraform, con un estado propio | Docker, Bash (en Windows, Git Bash) y acceso a los repositorios |
+| B. Runner propio | Instala MicroK8s y un runner en WSL2, y despliega desde el pipeline de GitLab | Lo anterior, más WSL2 y rol Maintainer en `infrastructure` |
+
+Las imágenes del camino A se descargan del registro con `docker login registry.gitlab.com` y un token `read_registry`, o se construyen en el equipo a partir de los repositorios. Con imágenes construidas así, la página y el catálogo funcionan, pero el inicio de sesión no, porque no llevan la configuración real de Firebase.
 
 ```bash
-docker login registry.gitlab.com     # token personal con permiso read_registry
-git clone https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure.git
+git clone -b actividad-7-entrega https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure.git
 cd infrastructure
 bash infrastructure/local/qatu-local.sh up      # crea el clúster, despliega y verifica
 bash infrastructure/local/qatu-local.sh test    # ejecuta la prueba de carga
@@ -62,7 +70,7 @@ bash infrastructure/local/qatu-local.sh down    # elimina todo
 
 3. Los resultados quedan en `infrastructure/load-tests/results`: `hpa.csv` (CPU y réplicas), `k6.txt` (peticiones y latencia) y `events.txt` (decisiones del HPA).
 
-La guía completa está en [`infrastructure/local/README.md`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/actividad-7-entrega/infrastructure/local/README.md).
+Las opciones y los errores frecuentes están en [`infrastructure/local/README.md`](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/infrastructure/local/README.md).
 
 ## Prueba de carga
 
@@ -105,6 +113,9 @@ frontend   Deployment/frontend   cpu: 191%/60%   1         4         4          
 | --- | --- | --- | --- | --- |
 | MicroK8s 1.32, desplegado por el pipeline | 228.714 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
 | k3s 1.32 en Docker, desplegado con `qatu-local.sh` | 217.410 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
+| k3s 1.32 en Docker, desde clones limpios e imágenes construidas en el equipo (11/12/2026) | 230.214 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
+
+La última fila sigue el camino A de la guía sin acceso al registro. El despliegue y su verificación tardaron 5 min 11 s, y la prueba de carga registró una latencia p95 de 6,87 ms.
 
 ## Análisis
 
@@ -150,6 +161,7 @@ Las pruebas de [`autoscaling.tftest.hcl`](https://gitlab.com/jala-university1/co
 
 ## Más información
 
+- [Guía paso a paso del laboratorio](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/blob/main/docs/lab-07-autoescalado.md)
 - [System Architecture](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/System-Architecture)
 - [CI/CD Pipeline](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/CI-CD)
 - [Technical Decisions, ADR 17 a 20](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Technical-Decisions)
