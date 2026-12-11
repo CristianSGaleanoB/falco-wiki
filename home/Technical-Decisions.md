@@ -98,7 +98,32 @@ This document serves as a living Architecture Decision Record (ADR) repository f
 * Technical Justification: The resources came under Terraform management without data loss.
 
 ### ADR 16: Manual Approval for Deployments on main
+* Status: Superseded by ADR 19.
 * Context: Applying infrastructure changes affects the running environment.
 * Evaluated Alternative: Applying automatically after every successful plan.
 * Decision: `deploy:terraform` is a manual job on `main` linked to the `microk8s` environment.
 * Technical Justification: A team member reviews the plan before it is applied, and the environment keeps a history of deployments.
+
+### ADR 17: CPU-Based HPA That Owns the Replica Count
+* Context: The Frontend and the Backend must scale with the load, and Terraform also manages their Deployments.
+* Evaluated Alternative: Scaling on memory, or keeping a fixed `replicas` value in Terraform.
+* Decision: Define one `autoscaling/v2` HPA per stateless service at 60% of its CPU request, and leave `replicas` out of both Deployments.
+* Technical Justification: CPU follows the request rate of both services, while a Node.js process does not reliably return memory when the load ends. With a single owner of the replica count, `terraform apply` does not undo a scaling decision.
+
+### ADR 18: Reusing Nginx Connections to the Backend
+* Context: The first load test returned 502 for 2.5% of the requests. Nginx opened one connection per request and ran out of ports (`Address not available`).
+* Evaluated Alternative: Adding more Frontend replicas.
+* Decision: Keep idle connections to the Backend open and recycle each one after 100 requests.
+* Technical Justification: More replicas only delay the exhaustion. Reuse removes it, and recycling spreads the traffic to the pods that the HPA adds. The load tests on MicroK8s and k3s then finished without errors.
+
+### ADR 19: Automatic Deployment on main
+* Context: Week 7 requires the pipeline to apply Terraform changes automatically. ADR 16 required a manual step.
+* Evaluated Alternative: Keeping the manual approval.
+* Decision: `deploy:terraform` starts automatically on `main` after a successful plan.
+* Technical Justification: The review takes place in the merge request, where CI must pass. After the deployment, `verify:deployment` checks the result.
+
+### ADR 20: Disposable k3s Cluster for Local Validation
+* Context: Every team member must be able to reproduce the deployment and the load test, on any operating system.
+* Evaluated Alternative: Installing MicroK8s, Terraform, kubectl, and k6 on each computer.
+* Decision: Run k3s in a Docker container and the tools in another one, applying the same Terraform configuration with its own state.
+* Technical Justification: Only Docker and Bash are required, k3s already includes metrics-server, and the shared cluster and its state are never involved.

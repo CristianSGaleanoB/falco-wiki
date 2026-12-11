@@ -31,5 +31,7 @@ Pipelines incorporate declarative infrastructure jobs:
 * terraform plan: Executes automatically when the Backend or Frontend pipeline publishes a new image, printing an infrastructure change summary for team review.
 * terraform apply: Executes on main after manual approval, provisioning and reconciling Kubernetes resources, followed by an automated deployment verification. See [CI/CD Pipeline](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/CI-CD) for details.
 
-### Week 7: Managed Kubernetes Rollouts and Automated Rollbacks
-Extends deployment targets to the enterprise managed Kubernetes cluster. Integrates automated post-deployment health probes; if newly scheduled pods fail readiness or liveness checks, the pipeline automatically triggers a deployment rollback to the previous stable state.
+### Week 7: Autoscaling Validation and Automatic Deployment
+* CI runs `terraform test` without a cluster to validate the autoscaling configuration before the merge.
+* CD applies the plan automatically on `main`.
+* After each deployment, the pipeline verifies the rollout, the HTTP endpoints, and that each HPA reads CPU metrics. A failed check fails the pipeline.

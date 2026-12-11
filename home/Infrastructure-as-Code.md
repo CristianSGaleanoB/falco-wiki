@@ -17,6 +17,7 @@ All resources use the native `kubernetes_*_v1` resource types instead of applyin
 |------|-----------|
 | Namespace | `qatu` |
 | Deployments | `db`, `mosquitto`, `backend`, `frontend` |
+| HorizontalPodAutoscalers | `backend` (1 to 5 replicas), `frontend` (1 to 4 replicas), both at 60% of the CPU request |
 | Services | `frontend` (NodePort 30080), `backend` (NodePort 30300), `db` (ClusterIP), `mosquitto` (ClusterIP) |
 | PersistentVolumeClaims | `postgres-data` (2Gi), `backend-uploads` (1Gi) |
 | ConfigMaps | `db-init` (SQL initialization scripts), `frontend-proxy` (Nginx configuration that forwards `/api` and `/uploads` to the Backend), `mosquitto-config` |
@@ -34,7 +35,7 @@ The Backend Deployment includes:
 | `backend_image`, `backend_image_tag` | Backend image repository and tag | Tag must be a valid OCI tag |
 | `frontend_image`, `frontend_image_tag` | Frontend image repository and tag | Tag must be a valid OCI tag |
 | NodePort variables | Exposed ports for Frontend and Backend | Range 30000-32767 |
-| Replica counts | Number of replicas per Deployment | - |
+| `autoscaling` | Minimum and maximum replicas and CPU target of the Backend and the Frontend | Minimum at least 1, maximum not below the minimum, positive CPU target |
 | Storage sizes | PVC sizes for the database and uploads | - |
 | Database name and user | PostgreSQL settings | - |
 | `kubeconfig` | Path to the cluster credentials | - |

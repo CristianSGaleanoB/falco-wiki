@@ -120,7 +120,7 @@ flowchart TD
         P3_ZeroTrust["Zero Trust NetworkPolicies (Pod Microsegmentation)"]
         P3_FE_Deploy["Frontend Deployment (Nginx Alpine SPA Pods)"]
         P3_BE_Deploy["Backend Deployment (Express API Pods)"]
-        P3_HPA["Horizontal Pod Autoscaler - HPA (Scale 2 to 10 Replicas on CPU and Memory)"]
+        P3_HPA["Horizontal Pod Autoscaler - HPA (Frontend 1 to 4, Backend 1 to 5 Replicas on CPU)"]
         P3_Obs["Observability Stack (Prometheus, Loki, OpenTelemetry, Grafana)"]
 
         P3_LB --> P3_ZeroTrust
@@ -151,5 +151,30 @@ flowchart TD
 
 ### Phase 3: Cloud-Native Managed Kubernetes Architecture (Weeks 5 to 7)
 * Reproducible and fully automated deployment on an enterprise managed Kubernetes cluster provisioned via Terraform.
-* Dynamic autoscaling powered by Horizontal Pod Autoscaler (HPA), dynamically adjusting frontend and backend pod replicas based on CPU and memory thresholds.
+* Dynamic autoscaling powered by Horizontal Pod Autoscaler (HPA), dynamically adjusting frontend and backend pod replicas based on CPU utilization. See section 4.
 * Full-stack distributed observability (OpenTelemetry, Prometheus, Grafana, and Loki) alongside Zero Trust network policies (NetworkPolicies) for pod-level microsegmentation.
+
+---
+
+## 4. Autoscaling Architecture (Week 7)
+
+The current implementation runs on a single-node MicroK8s cluster. Terraform manages every object shown here.
+
+```mermaid
+flowchart LR
+  U[Users] --> FS[Service frontend, NodePort 30080]
+  FS --> F[Frontend pods, 1 to 4]
+  F -->|/api and /uploads, reused connections| BS[Service backend]
+  BS --> B[Backend pods, 1 to 5]
+  B --> DB[(PostgreSQL, 1 pod)]
+  B --> MQ[Mosquitto, 1 pod]
+  MS[metrics-server] -.->|CPU usage| H1[HPA frontend]
+  MS -.->|CPU usage| H2[HPA backend]
+  H1 -->|replica count| F
+  H2 -->|replica count| B
+```
+
+* The HPAs target 60% of the CPU request: 100m for the Backend and 50m for the Frontend.
+* Stateless services scale. PostgreSQL and Mosquitto hold state and keep one replica.
+* The Backend replicas share the `ReadWriteOnce` uploads volume, which requires them to run on the same node. A multi-node cluster needs a `ReadWriteMany` volume.
+* The measured behavior under load is documented in [Laboratorio 7](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/LABS/LAB-07-Kubernetes-Autoscaling).
