@@ -114,6 +114,7 @@ frontend   Deployment/frontend   cpu: 191%/60%   1         4         4          
 | MicroK8s 1.32, desplegado por el pipeline | 228.714 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
 | k3s 1.32 en Docker, desplegado con `qatu-local.sh` | 217.410 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
 | k3s 1.32 en Docker, desde clones limpios e imágenes construidas en el equipo (11/12/2026) | 230.214 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
+| MicroK8s 1.35 en WSL2, desplegado por el [pipeline 3187713068](https://gitlab.com/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/infrastructure/-/pipelines/3187713068) (12/12/2026) | 138.546 | 0 | 1 → 5 → 1 | 1 → 4 → 1 |
 
 La última fila sigue el camino A de la guía sin acceso al registro. El despliegue y su verificación tardaron 5 min 11 s, y la prueba de carga registró una latencia p95 de 6,87 ms.
 
@@ -166,3 +167,5 @@ Las pruebas de [`autoscaling.tftest.hcl`](https://gitlab.com/jala-university1/co
 - [CI/CD Pipeline](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/CI-CD)
 - [Technical Decisions, ADR 17 a 20](https://gitlab.com/groups/jala-university1/cohort-3/ES.CSSA-366.GA.T2.26.M3/SB/falco/-/wikis/home/Technical-Decisions)
 - [Documentación oficial del HPA de Kubernetes](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
+
+La fila de MicroK8s 1.35 corresponde a un segundo clúster, con `metrics-server` habilitado minutos antes de la prueba. El backend llegó al 1164 % de CPU con un pod y el HPA lo llevó a 5 réplicas en menos de 47 segundos; con 5 réplicas se mantuvo cerca del 540 %. La latencia p95 fue de 139 ms, mayor que en el primer clúster porque este nodo tiene menos CPU libre. Bajo carga hubo intervalos sin métricas (`FailedGetResourceMetric`, CPU `<unknown>`); en ellos el HPA conservó las réplicas actuales, por lo que la vuelta al mínimo del backend tardó unos 3 min 40 s. `metrics-server` debe formar parte del aprovisionamiento del clúster, no habilitarse junto con la prueba.
