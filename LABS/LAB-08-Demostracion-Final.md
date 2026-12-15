@@ -4,12 +4,12 @@
 
 Demostrar Qatu de punta a punta: compras reales bajo una carga alta, autoescalado de frontend y backend, y métricas, registros, trazas y alertas visibles durante la prueba.
 
-**Estado:** implementado y validado el 11 de diciembre de 2026 en un clúster local. Las ramas todavía no están integradas en `main` ni han pasado por el pipeline de GitLab.
+**Estado:** implementado y validado el 11 de diciembre de 2026 en un clúster local. Las dos ramas se integraron en `main` el 15 de diciembre de 2026. El pipeline del backend terminó en verde, incluida la publicación de la imagen. En el de infraestructura pasaron las nueve revisiones; `plan`, `deploy` y `verify` siguen pendientes porque el runner `microk8s-wsl` está apagado.
 
-| Repositorio | Rama | Commits |
-| --- | --- | --- |
-| Backend | `feature/purchases` | `7868a71`, `6ad0bca` |
-| Infraestructura | `feature/final-demo-load-test` | `9bcce43`, `f7b67d2`, `d3cce4e`, `2aa05c7` |
+| Repositorio | Rama | Commits | Integración en `main` |
+| --- | --- | --- | --- |
+| Backend | `feature/purchases` | `7868a71`, `6ad0bca` | MR !5, `9fb1b11` |
+| Infraestructura | `feature/final-demo-load-test` | `9bcce43`, `f7b67d2`, `d3cce4e`, `2aa05c7` | MR !15, `7d14d24` |
 
 ## Qué se hizo y por qué
 
@@ -77,7 +77,7 @@ bash infrastructure/local/qatu-local.sh down
 
 ## Pendiente
 
-- Integrar las dos ramas en `main` y ejecutar sus pipelines.
+- Encender el runner `microk8s-wsl` para completar `plan`, `deploy` y `verify` en el pipeline de infraestructura.
 - Añadir el botón de compra en el frontend.
 - HTTPS, NetworkPolicies, imágenes de la aplicación sin usuario root, análisis de vulnerabilidades e inicio de sesión en Grafana.
 - Conectar la alerta a un canal real.
